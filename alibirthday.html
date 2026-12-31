@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b12">
+<title>A Little Surprise for Ali</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--gold:#e7c58a;--cream:#fff4e9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% 0%,#3b1724 0%,#1b1019 42%,#0d0a10 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#f4d6c8 1px,transparent 1px);background-size:46px 46px}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:34px 18px}
+.screen{width:min(900px,100%);text-align:center;animation:fadeUp .8s ease both}
+.hidden{display:none!important}
+.eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:15px}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600}
+h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.06;margin:0 0 14px}
+h2{font-size:clamp(2.1rem,6vw,3.7rem);margin:0 0 12px}
+.subtitle{color:#d9c6c5;font-size:1rem;line-height:1.7;margin:0 auto;max-width:570px}
+.balloon-area{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3.2vw,30px);flex-wrap:wrap;margin:48px auto 18px}
+.balloon-wrap{position:relative;width:clamp(54px,11vw,94px);height:clamp(130px,22vw,175px);display:flex;align-items:flex-start;justify-content:center;animation:float 3.2s ease-in-out infinite}
+.balloon-wrap:nth-child(2){animation-delay:.4s}
+.balloon-wrap:nth-child(3){animation-delay:.8s}
+.balloon-wrap:nth-child(4){animation-delay:1.2s}
+.balloon-wrap:nth-child(5){animation-delay:1.6s}
+.balloon{position:relative;width:100%;height:clamp(83px,15vw,122px);border:0;border-radius:50% 50% 46% 46%;cursor:pointer;background:radial-gradient(circle at 30% 22%,#ffb0b0 0%,#f35b6c 13%,#d51e3b 48%,#850d27 100%);box-shadow:inset -9px -12px 20px #65091c88,inset 7px 8px 16px #ffc1c155,0 15px 32px #e52b4b35;transition:transform .2s,opacity .2s}
+.balloon:before{content:"";position:absolute;left:24%;top:13%;width:13%;height:27%;border-radius:50%;background:#fff9;filter:blur(2px);transform:rotate(25deg)}
+.balloon:after{content:"";position:absolute;bottom:-8px;left:calc(50% - 7px);border-left:7px solid transparent;border-right:7px solid transparent;border-top:11px solid #a91230}
+.string{position:absolute;top:clamp(92px,16vw,132px);height:38px;width:1px;background:linear-gradient(#e8c5c5aa,transparent)}
+.revealed-letter{position:absolute;top:30px;left:0;right:0;text-align:center;color:#fff4d9;font:700 clamp(1.7rem,4vw,2.5rem) 'Playfair Display',serif;text-shadow:0 3px 14px #fff2b5,0 0 22px #e8b65d;opacity:0;transform:scale(.35);pointer-events:none}
+.balloon-wrap.popped{animation:none;pointer-events:none}
+.balloon-wrap.popped .balloon{transform:scale(1.4);opacity:0}
+.balloon-wrap.popped .string{opacity:0}
+.balloon-wrap.popped .revealed-letter{animation:letterReveal .7s cubic-bezier(.2,.8,.2,1) forwards}
+.instruction{margin:3px 0 0;color:#d7b9bb;font-size:.83rem;letter-spacing:.12em;text-transform:uppercase}
+.progress{height:3px;background:#ffffff18;max-width:300px;margin:19px auto 0;border-radius:9px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b61d39,var(--gold));transition:width .35s}
+button.next{border:1px solid #d9b77e88;background:linear-gradient(135deg,#f0d5a3,#bd8d50);color:#24131a;padding:14px 28px;border-radius:999px;font:700 .9rem 'DM Sans',sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 28px #d2a15b33;transition:transform .2s,box-shadow .2s}
+button.next:hover{transform:translateY(-3px);box-shadow:0 12px 32px #d2a15b55}
+button.next:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.celebration{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#09070bdc;backdrop-filter:blur(9px);animation:fade .4s ease}
+.popup{width:min(520px,100%);padding:45px 25px;border:1px solid #d8b77c77;border-radius:26px;background:linear-gradient(145deg,#321522,#160e18 70%);box-shadow:0 25px 90px #0009;text-align:center;position:relative;overflow:hidden}
+.popup:before{content:"";position:absolute;inset:8px;border:1px solid #d8b77c30;border-radius:19px;pointer-events:none}
+.popup .big{font-size:3.2rem;margin-bottom:12px}
+.popup h2{color:#ffe3b4}
+.popup p{color:#d9c6c5;line-height:1.7}
+.card-shell{max-width:650px;margin:28px auto 0;padding:10px;border:1px solid #d9b77e77;border-radius:23px;background:linear-gradient(135deg,#f2d8a9,#a97748);box-shadow:0 25px 80px #0008;transform:rotate(-1deg);animation:cardIn .8s cubic-bezier(.2,.8,.2,1) both}
+.wish-card{background:linear-gradient(145deg,#24121c,#130d16);border-radius:16px;padding:clamp(28px,6vw,55px) clamp(22px,6vw,58px);border:1px solid #f5d8a533;transform:rotate(1deg)}
+.wish-card .ornament{color:var(--gold);font-size:1.4rem;letter-spacing:.5em;margin-bottom:18px}
+.wish-card h2{color:#f4d7a5;font-size:clamp(2.2rem,6vw,3.4rem)}
+.wish-card p{font-size:1rem;line-height:1.95;color:#eadbd7}
+.signature{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:1.4rem;margin-top:23px}
+.footer{margin-top:24px;color:#9f858d;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.confetti{position:fixed;top:-15px;width:8px;height:13px;z-index:10;pointer-events:none;animation:fall linear forwards}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes letterReveal{0%{opacity:0;transform:scale(.35) translateY(10px)}65%{opacity:1;transform:scale(1.2) translateY(-5px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(25px) rotate(-5deg) scale(.94)}to{opacity:1;transform:rotate(-1deg) scale(1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+@media(max-width:480px){main{padding:26px 12px}.balloon-area{gap:8px;margin:40px auto 16px}.balloon-wrap{width:55px;height:125px}.balloon{height:82px}.string{top:91px;height:32px}.popup{padding:40px 18px}.wish-card p{font-size:.93rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="screen" id="intro">
+<div class="eyebrow">A little birthday surprise</div>
+<h1>Hey, Ali<span style="color:#e65b6b">.</span></h1>
+<p class="subtitle">Before the wishes, there’s a tiny date-shaped surprise waiting for you. Pop every balloon to reveal it.</p>
+<div class="balloon-area" id="balloons" aria-label="Five balloons hiding the date 01 JAN">
+<div class="balloon-wrap"><button class="balloon" aria-label="Pop balloon 1"></button><span class="revealed-letter">0</span><span class="string"></span></div>
+<div class="balloon-wrap"><button class="balloon" aria-label="Pop balloon 2"></button><span class="revealed-letter">1</span><span class="string"></span></div>
+<div class="balloon-wrap"><button class="balloon" aria-label="Pop balloon 3"></button><span class="revealed-letter">J</span><span class="string"></span></div>
+<div class="balloon-wrap"><button class="balloon" aria-label="Pop balloon 4"></button><span class="revealed-letter">A</span><span class="string"></span></div>
+<div class="balloon-wrap"><button class="balloon" aria-label="Pop balloon 5"></button><span class="revealed-letter">N</span><span class="string"></span></div>
+</div>
+<p class="instruction">Click to pop balloons</p>
+<p class="hint" id="hint" style="color:#bda9ad;font-size:.82rem">Pop all five to unlock your surprise</p>
+<div class="progress"><span id="progress"></span></div>
+<p style="margin-top:25px"><button class="next" id="next" disabled>Continue to your surprise&nbsp; →</button></p>
+</section>
+<section class="screen hidden" id="cardScreen">
+<div class="eyebrow">Today is all about you</div>
+<div class="card-shell">
+<article class="wish-card">
+<div class="ornament">✦ ✧ ✦</div>
+<h2>Happy Birthday,<br>Ali!</h2>
+<p>May this new year of your life bring you endless happiness, genuine smiles, good health, and countless reasons to be proud of yourself.</p>
+<p>May every dream you carry get a little closer, every challenge make you stronger, and every ordinary day give you something beautiful to remember.</p>
+<p>Keep being the amazing person you are. Wishing you a year full of good moments, great memories, and success in everything you do.</p>
+<div class="signature">Have the best one! ❤️</div>
+<div class="ornament" style="margin:24px 0 0">✦ ✧ ✦</div>
+</article>
+</div>
+<div class="footer">Made with friendship · Just for Ali</div>
+</section>
+</main>
+<div class="celebration hidden" id="celebration" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+<div class="popup">
+<div class="big">🎉</div>
+<div class="eyebrow">The surprise is revealed</div>
+<h2 id="popupTitle">Happy Birthday, Ali!</h2>
+<p>Wishing you a day as wonderful and unforgettable as you are.</p>
+<button class="next" id="openCard">Open your birthday card&nbsp; →</button>
+</div>
+</div>
+<script>
+const balloons=[...document.querySelectorAll('.balloon-wrap')];
+const progress=document.getElementById('progress');
+const hint=document.getElementById('hint');
+const next=document.getElementById('next');
+const celebration=document.getElementById('celebration');
+let popped=0;
+function confettiBurst(count=45){
+const colors=['#e84b60','#e9c98f','#fff0d8','#b77b8d'];
+for(let i=0;i<count;i++){
+const piece=document.createElement('i');
+piece.className='confetti';
+piece.style.left=Math.random()*100+'vw';
+piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+piece.style.animationDuration=(2.4+Math.random()*2.2)+'s';
+piece.style.animationDelay=(Math.random()*.45)+'s';
+piece.style.transform=`rotate(${Math.random()*180}deg)`;
+document.body.appendChild(piece);
+setTimeout(()=>piece.remove(),5200);
+}
+}
+balloons.forEach((wrap)=>{
+const button=wrap.querySelector('button');
+button.addEventListener('click',()=>{
+if(wrap.classList.contains('popped'))return;
+wrap.classList.add('popped');
+button.disabled=true;
+popped++;
+progress.style.width=(popped/balloons.length*100)+'%';
+if(popped===balloons.length){
+hint.textContent='Beautiful! You popped them all. Your surprise is ready.';
+next.disabled=false;
+setTimeout(()=>{celebration.classList.remove('hidden');confettiBurst(75)},850);
+}else{
+hint.textContent=`${balloons.length-popped} balloon${balloons.length-popped===1?'':'s'} left — keep going!`;
+}
+});
+});
+next.addEventListener('click',()=>{celebration.classList.remove('hidden');confettiBurst(60)});
+document.getElementById('openCard').addEventListener('click',()=>{
+celebration.classList.add('hidden');
+document.getElementById('intro').classList.add('hidden');
+document.getElementById('cardScreen').classList.remove('hidden');
+confettiBurst(55);
+window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
